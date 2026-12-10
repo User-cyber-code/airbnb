@@ -194,6 +194,17 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--orange);bac
 @media(max-width:1000px){.k-grid{grid-template-columns:1fr}.k-photo{min-height:380px}.k-direct{grid-template-columns:1fr}}
 @media(max-width:560px){.letter{padding:1.5rem 1.3rem;font-size:1.08rem}.letter .w-name{width:9ch}.letter .w-mail{width:14ch}.letter .w-tel{width:13ch}.letter select{max-width:100%}}
 
+
+.kform{margin-top:1.6rem;box-shadow:0 22px 50px -32px rgba(42,20,51,.45)}
+.kform .lbl{display:block;font-weight:600;font-size:.88rem;margin-bottom:.35rem}
+.kform .opt{font-weight:500;color:var(--muted)}
+.kform .chips span{padding:.78rem 1.1rem}
+.kform .consent{margin:.4rem 0 .2rem}
+.kform .err{margin:.6rem 0 0}
+.kform .btn{width:100%;justify-content:center;margin-top:1rem}
+.kform .btn:active{transform:translateY(1px) scale(.99)}
+.kform .note{text-align:center;color:var(--muted);font-size:.88rem;margin-top:.8rem}
+
 /* Social in Footer */
 .f-social{display:flex;gap:.7rem;margin-top:1.4rem}
 .f-social a{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,178,122,.28);display:grid;place-items:center;color:#FFB27A;transition:transform .2s,background .25s,color .25s,border-color .25s}
@@ -381,25 +392,32 @@ footer a:hover{color:#FFB27A}
       <div class="k-head">
         <span class="eyebrow">Kontakt</span>
         <h2>Erzähl uns kurz von deinen Unterkünften</h2>
-        <p>Kein langes Formular. Füll einfach die Lücken aus – wir schauen uns alles an und melden uns persönlich bei dir.</p>
+        <p>Ein paar Angaben genügen – wir schauen uns deine Verträge an und melden uns persönlich bei dir.</p>
       </div>
 
-      <form class="letter" id="anfrage" novalidate>
-        <div class="hi">Hallo Lore Finance,</div>
-        ich heiße <input class="w-name" id="name" name="name" placeholder="dein Name" autocomplete="name" aria-label="Dein Name" required>,
-        vermiete <select id="anzahl" name="anzahl" aria-label="Anzahl Unterkünfte"><option>1 Unterkunft</option><option>2–3 Unterkünfte</option><option>4–10 Unterkünfte</option><option>mehr als 10 Unterkünfte</option></select>
-        und möchte meine <select id="energie" name="energie" aria-label="Strom, Gas oder beides"><option>Strom- und Gasverträge</option><option>Stromverträge</option><option>Gasverträge</option></select> prüfen lassen.
-        Ihr erreicht mich unter <input class="w-mail" id="mail" name="mail" type="email" placeholder="deine E-Mail" autocomplete="email" aria-label="Deine E-Mail" required>
-        oder <input class="w-tel" id="tel" name="tel" type="tel" placeholder="Telefon (optional)" autocomplete="tel" aria-label="Telefon, optional">.
-        <textarea id="msg" name="msg" rows="2" aria-label="Nachricht (optional)" placeholder="Noch etwas? z. B. wo die Wohnungen liegen oder wer dein aktueller Anbieter ist"></textarea>
-        <div class="bye">Viele Grüße</div>
-        <div class="err" id="err">Bitte trag deinen Namen und deine E-Mail ein und bestätige den Datenschutz.</div>
-        <label class="consent"><input type="checkbox" id="dsgvo" required><span>Ich habe die <a href="https://www.lorefinance.de/datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen und bin mit der Verarbeitung meiner Angaben zur Bearbeitung meiner Anfrage einverstanden.</span></label>
-        <div class="send">
-          <button class="btn" type="submit"><svg class="bolt"><use href="#bolt"/></svg>Anfrage abschicken</button>
-          <small>Kostenlos &amp; unverbindlich</small>
+      <form class="formcard kform" id="anfrage" novalidate>
+        <div class="row">
+          <div class="field"><label for="name">Name *</label><input id="name" name="name" placeholder="Vor- und Nachname" autocomplete="name" required></div>
+          <div class="field"><label for="tel">Telefon</label><input id="tel" name="tel" type="tel" placeholder="optional" autocomplete="tel"></div>
         </div>
-        <div class="ok" id="ok">Danke! Dein E-Mail-Programm öffnet sich mit deiner Nachricht – einfach absenden, wir melden uns.</div>
+        <div class="field"><label for="mail">E-Mail *</label><input id="mail" name="mail" type="email" placeholder="name@beispiel.de" autocomplete="email" required></div>
+        <div class="row">
+          <div class="field"><label for="anzahl">Anzahl Unterkünfte</label>
+            <select id="anzahl" name="anzahl"><option>1 Unterkunft</option><option>2–3 Unterkünfte</option><option>4–10 Unterkünfte</option><option>Mehr als 10 Unterkünfte</option></select></div>
+          <div class="field"><span class="lbl">Worum geht es?</span>
+            <div class="chips" role="radiogroup" aria-label="Worum geht es?">
+              <label><input type="radio" name="energie" value="Strom"><span>Strom</span></label>
+              <label><input type="radio" name="energie" value="Gas"><span>Gas</span></label>
+              <label><input type="radio" name="energie" value="Strom und Gas" checked><span>Beides</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="field"><label for="msg">Nachricht <span class="opt">(optional)</span></label><textarea id="msg" name="msg" rows="3" placeholder="z. B. Standort der Unterkünfte oder aktueller Anbieter"></textarea></div>
+        <label class="consent"><input type="checkbox" id="dsgvo" required><span>Ich habe die <a href="https://www.lorefinance.de/datenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen und bin mit der Verarbeitung meiner Angaben zur Bearbeitung meiner Anfrage einverstanden. *</span></label>
+        <div class="err" id="err">Bitte fülle Name und E-Mail aus und bestätige den Datenschutz.</div>
+        <button class="btn" type="submit"><svg class="bolt"><use href="#bolt"/></svg>Energieverträge prüfen lassen</button>
+        <p class="note">Kostenlos &amp; unverbindlich – wir melden uns persönlich bei dir.</p>
+        <div class="ok" id="ok">Danke! Dein E-Mail-Programm öffnet sich mit deiner Anfrage – einfach absenden, wir melden uns.</div>
       </form>
 
       <div class="k-direct">
@@ -467,7 +485,7 @@ document.getElementById('anfrage').addEventListener('submit',e=>{
   e.preventDefault();const f=e.target,err=document.getElementById('err');
   if(!f.name.value.trim()||!/^\S+@\S+\.\S+$/.test(f.mail.value)||!f.dsgvo.checked){err.style.display='block';return;}
   err.style.display='none';
-  const body=`Hallo Lore Finance,\n\nich heiße ${f.name.value}, vermiete ${f.anzahl.value} und möchte meine ${f.energie.value} prüfen lassen.\nIhr erreicht mich unter ${f.mail.value}${f.tel.value?' oder '+f.tel.value:''}.\n\n${f.msg.value}\n\nViele Grüße\n${f.name.value}`;
+  const body=`Name: ${f.name.value}\nE-Mail: ${f.mail.value}\nTelefon: ${f.tel.value||'-'}\nUnterkünfte: ${f.anzahl.value}\nEnergie: ${f.energie.value}\n\nNachricht:\n${f.msg.value||'-'}`;
   location.href='mailto:info@lorefinance.de?subject='+encodeURIComponent('Energie-Check Ferienwohnung – '+f.name.value)+'&body='+encodeURIComponent(body);
   document.getElementById('ok').style.display='block';
 });
